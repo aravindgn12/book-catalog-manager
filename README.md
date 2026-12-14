@@ -1,6 +1,6 @@
 ![Book Catalog Manager · Catalog entry   /   Keyword search   /   Stored procedures](docs/header.svg)
 
-![Angular](https://img.shields.io/badge/Angular-1354a8?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-076880?style=flat-square) ![Express](https://img.shields.io/badge/Express-623bac?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-1354a8?style=flat-square)
+![Angular](docs/stack/angular.svg) ![TypeScript](docs/stack/typescript.svg) ![Express](docs/stack/express.svg) ![MySQL](docs/stack/mysql.svg)
 
 # Book Catalog Manager
 

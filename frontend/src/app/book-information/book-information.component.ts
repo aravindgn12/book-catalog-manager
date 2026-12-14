@@ -19,15 +19,15 @@ export class BookInformationComponent {
   message = '';
   saving = false;
   constructor(private service: BookService) {}
-clearFields(): void {
-  this.authorName = '';
-  this.bookName = '';
-  this.publisherName = '';
-  this.publishDate = '';
-  this.subjectCategory = '';
-  this.subjectSubCategory = '';
-  this.bindingType = '';
-}
+  clearFields(): void {
+    this.authorName = '';
+    this.bookName = '';
+    this.publisherName = '';
+    this.publishDate = '';
+    this.subjectCategory = '';
+    this.subjectSubCategory = '';
+    this.bindingType = '';
+  }
 
   saveBook() {
     if (this.saving) return;

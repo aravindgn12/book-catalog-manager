@@ -45,3 +45,13 @@ test('database errors do not disclose internals', async t => {
   assert.equal(response.status, 500);
   assert.deepEqual(await response.json(), { error: 'Error searching books' });
 });
+
+test('readiness tracks database availability without returning error details', async t => {
+  let ready = true;
+  const request = await api(t, () => { if (!ready) throw new Error('internal'); });
+  assert.equal((await request('../health')).status, 200);
+  ready = false;
+  const response = await request('../health');
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { status: 'unavailable' });
+});

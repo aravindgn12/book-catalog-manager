@@ -20,6 +20,15 @@ function createApp(pool) {
   app.use(express.json({ limit: '16kb' }));
   app.use(express.urlencoded({ extended: false }));
 
+  app.get('/api/health', async (_req, res) => {
+    try {
+      await pool.query('SELECT 1 FROM BookMaster LIMIT 1');
+      res.json({ status: 'ready' });
+    } catch {
+      res.status(503).json({ status: 'unavailable' });
+    }
+  });
+
   app.post('/api/bookmaster/save', async (req, res) => {
     const values = fields.map(key => req.body?.[key]);
     if (!values.every(text) || !validDate(values[3]) || !['Hard Cover', 'Paperback'].includes(values[6])) {
@@ -54,6 +63,12 @@ if (require.main === module) {
     user: DB_USER, password: DB_PASSWORD, database: DB_NAME || 'library',
     dateStrings: true, connectionLimit: 10
   }).promise();
-  createApp(pool).listen(Number(PORT || 3100), '127.0.0.1');
+  const app = createApp(pool);
+  if (process.env.SERVE_UI === 'true') {
+    const directory = require('node:path').join(__dirname, 'public');
+    app.use(express.static(directory));
+    app.get(['/book-information', '/search'], (_req, res) => res.sendFile('index.html', { root: directory }));
+  }
+  app.listen(Number(PORT || 3100), process.env.BIND_HOST || '127.0.0.1');
 }
 module.exports = { createApp };

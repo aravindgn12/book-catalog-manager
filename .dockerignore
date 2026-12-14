@@ -1,0 +1,10 @@
+**
+!frontend/
+!frontend/package*.json
+!frontend/angular.json
+!frontend/tsconfig*.json
+!frontend/src/
+!frontend/src/**
+!backend/
+!backend/package*.json
+!backend/server.js

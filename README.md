@@ -1,4 +1,4 @@
-![Book Management · Catalog entry   /   Keyword search   /   Stored procedures](docs/header.svg)
+![Book Catalog Manager · Catalog entry   /   Keyword search   /   Stored procedures](docs/header.svg)
 
 ![Angular](https://img.shields.io/badge/Angular-1354a8?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-076880?style=flat-square) ![Express](https://img.shields.io/badge/Express-623bac?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-1354a8?style=flat-square)
 
@@ -24,6 +24,20 @@ flowchart LR
 ```
 
 ## Run locally
+
+### Quick start with Docker Compose
+
+With Docker Compose v2 and OpenSSL installed, run these commands from the project root.
+
+```bash
+export DB_PASSWORD="$(openssl rand -hex 24)"
+docker compose up --build --wait
+curl -fsS http://127.0.0.1:4200/api/health
+```
+
+Open [the catalog](http://127.0.0.1:4200). Add a book, then use **Search catalog** to find it. In Compose, use port `4200` for both the UI and API examples. Only the application is published on loopback. The MySQL demo data lives in memory and disappears when the database stops. Use `docker compose down` in the same shell to clean up.
+
+### Local development
 
 Use MySQL 8, npm and Node.js. Angular 15 was released for older versions of Node. Use Node 18.20 in an isolated development environment for the legacy UI and Node 22 for the API. Plan an Angular upgrade before public hosting.
 
@@ -59,7 +73,7 @@ Use MySQL 8, npm and Node.js. Angular 15 was released for older versions of Node
 | `PORT` | `3100` |
 | `CLIENT_ORIGIN` | `http://localhost:4200` |
 
-The API listens on loopback. The Angular development server forwards `/api` using [proxy.conf.json](frontend/proxy.conf.json). Update its target if the API port changes. A static build needs an equivalent same-origin reverse proxy. This local example has no authentication, lending, deletion or inventory tracking.
+Outside Docker the API listens on loopback. The Angular development server forwards `/api` using [proxy.conf.json](frontend/proxy.conf.json). Update its target if the API port changes. A static build needs an equivalent same-origin reverse proxy. This local example has no authentication, lending, deletion or inventory tracking.
 
 </details>
 

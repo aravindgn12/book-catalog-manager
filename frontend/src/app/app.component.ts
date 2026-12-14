@@ -1,6 +1,5 @@
 // app.component.ts
 import { Component } from '@angular/core';
-import { BookService } from './book.service';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +7,6 @@ import { BookService } from './book.service';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Book ';
+  title = "Book Catalog Manager";
 
 }

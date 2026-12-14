@@ -1,0 +1,34 @@
+name: Catalog checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  angular:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18.20'
+      - run: npm ci && npm run build
+        working-directory: frontend
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm test
+        working-directory: backend
+      - name: Verify the Compose UI and stored procedures
+        timeout-minutes: 12
+        run: |
+          export DB_PASSWORD="$(openssl rand -hex 24)"
+          trap 'docker compose down' EXIT
+          docker compose up --build --wait
+          curl -fsS http://127.0.0.1:4200/book-information | grep -q 'Book Catalog Manager'
+          api=http://127.0.0.1:4200/api/bookmaster
+          curl -fsS -H 'Content-Type: application/json' -d '{"author_name":"A","book_name":"Sea & Sky","publisher_name":"Blue Press","publish_date":"2024-02-29","subject_category":"Art","subject_subcategory":"Painting","binding_type":"Paperback"}' "$api/save"
+          curl -fsSG --data-urlencode "search_keyword=Sea & Sky" "$api/search" |
+            jq -e '.books | length == 1 and .[0].PublishDate == "2024-02-29"'

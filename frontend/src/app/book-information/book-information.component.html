@@ -1,0 +1,32 @@
+<h2>Book details</h2>
+<form #form="ngForm" (ngSubmit)="form.valid && saveBook()">
+  <div class="grid">
+  <label for="authorName">Author Name
+    <input maxlength="255" type="text" id="authorName" name="authorName" [(ngModel)]="authorName" required></label>
+
+  <label for="bookName">Book Name
+    <input maxlength="255" type="text" id="bookName" name="bookName" [(ngModel)]="bookName" required></label>
+
+  <label for="publisherName">Publisher Name
+    <input maxlength="255" type="text" id="publisherName" name="publisherName" [(ngModel)]="publisherName" required></label>
+
+  <label for="publishDate">Publish Date
+    <input type="date" id="publishDate" name="publishDate" [(ngModel)]="publishDate" required></label>
+
+  <label for="subjectCategory">Subject Category
+    <input maxlength="255" type="text" id="subjectCategory" name="subjectCategory" [(ngModel)]="subjectCategory" required></label>
+
+  <label for="subjectSubCategory">Subject Sub-Category
+    <input maxlength="255" type="text" id="subjectSubCategory" name="subjectSubCategory" [(ngModel)]="subjectSubCategory" required></label>
+
+  <label for="bindingType">Binding Type
+    <select id="bindingType" name="bindingType" [(ngModel)]="bindingType" required>
+    <option value="Hard Cover">Hard Cover</option>
+    <option value="Paperback">Paperback</option>
+  </select></label>
+
+  </div>
+  <button type="submit" [disabled]="saving">Save book</button>
+  <button type="button" class="clear-btn" (click)="clearFields(); message = ''" [disabled]="saving" >Clear</button>
+</form>
+<p role="status" *ngIf="message">{{ message }}</p>
